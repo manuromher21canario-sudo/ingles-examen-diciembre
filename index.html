@@ -9,7 +9,7 @@
 /* Mismo estilo que la web del examen de octubre: hoja de cuaderno con tinta azul */
 :root {
   --paper: #fbfcfe; --sheet: #ffffff; --rule: #dbe3ee; --ink: #1b2433; --muted: #5d6b80;
-  --pen: #1f4fd1; --pen-soft: #e6edff; --red: #c0352b;
+  --pen: #1f4fd1; --pen-soft: #e6edff; --red: #c0352b; --on-pen: #ffffff;
   --ps: #0f7a6c; --ps-soft: #dff4f0;   /* Past Simple = verde azulado */
   --pp: #8a3fc4; --pp-soft: #f1e6fb;   /* Past Perfect = morado */
   --ok: #157a43; --ok-soft: #e2f5ea; --bad: #c0352b; --bad-soft: #fde8e6;
@@ -20,14 +20,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #10141c; --sheet: #171d28; --rule: #2a3445; --ink: #e8edf5; --muted: #9aa7bb;
-    --pen: #8fb0ff; --pen-soft: #1f2b47; --red: #ff8a7e;
+    --pen: #8fb0ff; --pen-soft: #1f2b47; --red: #ff8a7e; --on-pen: #10141c;
     --ps: #5fd3c0; --ps-soft: #13302c; --pp: #c9a0f0; --pp-soft: #2a1d3a;
     --ok: #5fd394; --ok-soft: #173325; --bad: #ff8a7e; --bad-soft: #3a1f1d; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #10141c; --sheet: #171d28; --rule: #2a3445; --ink: #e8edf5; --muted: #9aa7bb;
-  --pen: #8fb0ff; --pen-soft: #1f2b47; --red: #ff8a7e;
+  --pen: #8fb0ff; --pen-soft: #1f2b47; --red: #ff8a7e; --on-pen: #10141c;
   --ps: #5fd3c0; --ps-soft: #13302c; --pp: #c9a0f0; --pp-soft: #2a1d3a;
   --ok: #5fd394; --ok-soft: #173325; --bad: #ff8a7e; --bad-soft: #3a1f1d; color-scheme: dark;
 }
@@ -118,10 +118,10 @@ input.gap { font: 16px var(--f-body); color: var(--ink); background: var(--sheet
 input.gap.long { width: 100%; }
 input.gap.ok { border-color: var(--ok); background: var(--ok-soft); }
 input.gap.no { border-color: var(--bad); background: var(--bad-soft); }
-.btn { font: 700 15px var(--f-body); border-radius: 10px; padding: 8px 14px; border: 1.5px solid var(--pen); background: var(--pen); color: #fff; cursor: pointer; }
-:root[data-theme="dark"] .btn { color: #10141c; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn { color: #10141c; } }
-.btn.ghost { background: none; color: var(--pen); }
+/* El color del texto del botón relleno va en una variable que cambia con el tema;
+   así el botón de contorno (.ghost) no hereda un texto oscuro sobre fondo oscuro */
+.btn { font: 700 15px var(--f-body); border-radius: 10px; padding: 8px 14px; border: 1.5px solid var(--pen); background: var(--pen); color: var(--on-pen); cursor: pointer; }
+.btn.ghost { background: var(--sheet); color: var(--pen); }
 .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
 .fb { margin-top: 8px; border-radius: 10px; padding: 8px 12px; font-size: 15px; display: none; }
 .fb.ok { display: block; background: var(--ok-soft); }
