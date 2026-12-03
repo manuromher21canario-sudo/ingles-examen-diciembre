@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inglés: Inventions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&display=swap">
+<style>
+/* Mismo estilo que la web del examen de octubre: hoja de cuaderno con tinta azul */
+:root {
+  --paper: #fbfcfe; --sheet: #ffffff; --rule: #dbe3ee; --ink: #1b2433; --muted: #5d6b80;
+  --pen: #1f4fd1; --pen-soft: #e6edff; --red: #c0352b;
+  --ps: #0f7a6c; --ps-soft: #dff4f0;   /* Past Simple = verde azulado */
+  --pp: #8a3fc4; --pp-soft: #f1e6fb;   /* Past Perfect = morado */
+  --ok: #157a43; --ok-soft: #e2f5ea; --bad: #c0352b; --bad-soft: #fde8e6;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-hand: "Caveat", "Comic Sans MS", cursive;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10141c; --sheet: #171d28; --rule: #2a3445; --ink: #e8edf5; --muted: #9aa7bb;
+    --pen: #8fb0ff; --pen-soft: #1f2b47; --red: #ff8a7e;
+    --ps: #5fd3c0; --ps-soft: #13302c; --pp: #c9a0f0; --pp-soft: #2a1d3a;
+    --ok: #5fd394; --ok-soft: #173325; --bad: #ff8a7e; --bad-soft: #3a1f1d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10141c; --sheet: #171d28; --rule: #2a3445; --ink: #e8edf5; --muted: #9aa7bb;
+  --pen: #8fb0ff; --pen-soft: #1f2b47; --red: #ff8a7e;
+  --ps: #5fd3c0; --ps-soft: #13302c; --pp: #c9a0f0; --pp-soft: #2a1d3a;
+  --ok: #5fd394; --ok-soft: #173325; --bad: #ff8a7e; --bad-soft: #3a1f1d; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 var(--f-body); }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 28px; padding-bottom: 14px; }
+.eyebrow { font: 600 13px var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 800 clamp(28px, 6vw, 42px)/1.1 var(--f-display); margin: 6px 0 8px; }
+h1 span { color: var(--pen); }
+h2 { font: 800 24px/1.2 var(--f-display); margin: 28px 0 6px; }
+h3 { font: 700 19px/1.25 var(--f-display); margin: 0 0 10px; }
+.lead { color: var(--muted); margin: 0 0 14px; }
+b, strong { font-weight: 700; }
+.ps { color: var(--ps); font-weight: 700; }
+.pp { color: var(--pp); font-weight: 700; }
+
+/* Recordatorio fijo */
+.sticky { position: sticky; top: 0; z-index: 6; background: var(--sheet); border-bottom: 1px solid var(--rule); box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+.remind { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 8px; padding-bottom: 6px; }
+.rbox { border-radius: 10px; padding: 6px 10px; font-size: 14px; line-height: 1.35; }
+.rbox.ps-b { background: var(--ps-soft); }
+.rbox.pp-b { background: var(--pp-soft); }
+.rbox .t { font: 800 13px var(--f-display); letter-spacing: .04em; text-transform: uppercase; }
+.rbox.ps-b .t { color: var(--ps); } .rbox.pp-b .t { color: var(--pp); }
+.rbox .f { display: block; }
+.rbox code { font-family: inherit; font-weight: 700; }
+.toggle-remind { background: none; border: 0; color: var(--muted); font: 13px var(--f-body); cursor: pointer; padding: 0 0 6px; }
+.sticky.min .rbox .f.extra { display: none; }
+nav .tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--rule); }
+nav .tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--muted); font: 700 15px var(--f-body); padding: 10px 12px; cursor: pointer; }
+.tab[aria-selected="true"] { color: var(--pen); border-bottom-color: var(--pen); }
+@media (max-width: 600px) {
+  .remind { grid-template-columns: 1fr; gap: 5px; }
+  .rbox { font-size: 13px; padding: 5px 9px; }
+}
+
+main { padding-bottom: 60px; }
+.view { display: none; } .view.on { display: block; }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 14px; padding: 18px; margin: 14px 0; }
+.card ol { list-style: none; margin: 0; padding: 0; }
+.card li { margin: 8px 0; }
+.n { display: inline-block; min-width: 34px; font-weight: 700; color: var(--pen); }
+.c { font-weight: 700; }
+.ex { display: block; font-family: var(--f-hand); font-size: 22px; color: var(--pen); line-height: 1.2; margin-top: 2px; }
+.note { background: var(--pen-soft); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border-bottom: 1px solid var(--rule); padding: 7px 6px; text-align: left; vertical-align: top; }
+th { font-family: var(--f-display); }
+.scroll { overflow-x: auto; }
+
+/* Línea del tiempo */
+.timeline { margin: 8px 0 4px; }
+.timeline svg { width: 100%; height: auto; display: block; }
+
+/* Tarjetas de vocabulario */
+.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.flip { background: none; border: 0; padding: 0; perspective: 900px; height: 150px; cursor: pointer; font: inherit; color: inherit; text-align: center; }
+.flip .in { position: relative; width: 100%; height: 100%; transition: transform .45s; transform-style: preserve-3d; }
+.flip.on .in { transform: rotateY(180deg); }
+.flip .face { position: absolute; inset: 0; backface-visibility: hidden; border: 1px solid var(--rule); border-radius: 14px; background: var(--sheet); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 10px; }
+.flip .back { transform: rotateY(180deg); background: var(--pen-soft); }
+.flip .w { font: 800 21px var(--f-display); }
+.flip .es { font-weight: 700; }
+.flip .forms { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.flip .eg { font-size: 13px; margin-top: 4px; font-style: italic; }
+.vtools { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
+
+/* Ejercicios */
+.bar { height: 10px; background: var(--rule); border-radius: 99px; overflow: hidden; margin: 6px 0 2px; }
+.bar i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .3s; }
+.score { font-size: 14px; color: var(--muted); }
+.jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.jump a { font-size: 14px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 99px; padding: 4px 10px; color: var(--ink); text-decoration: none; }
+.item { border-top: 1px dashed var(--rule); padding: 12px 0; }
+.item:first-of-type { border-top: 0; }
+.q { margin-bottom: 8px; }
+.qn { font-weight: 700; color: var(--pen); margin-right: 4px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { background: var(--sheet); border: 1.5px solid var(--rule); border-radius: 10px; padding: 8px 12px; font: 16px var(--f-body); color: var(--ink); cursor: pointer; text-align: left; }
+.opt:hover:not(:disabled) { border-color: var(--pen); }
+.opt.right { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+.opt:disabled { cursor: default; }
+input.gap { font: 16px var(--f-body); color: var(--ink); background: var(--sheet); border: 0; border-bottom: 2px solid var(--pen); padding: 3px 4px; width: 11em; max-width: 100%; border-radius: 4px 4px 0 0; }
+input.gap.long { width: 100%; }
+input.gap.ok { border-color: var(--ok); background: var(--ok-soft); }
+input.gap.no { border-color: var(--bad); background: var(--bad-soft); }
+.btn { font: 700 15px var(--f-body); border-radius: 10px; padding: 8px 14px; border: 1.5px solid var(--pen); background: var(--pen); color: #fff; cursor: pointer; }
+:root[data-theme="dark"] .btn { color: #10141c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn { color: #10141c; } }
+.btn.ghost { background: none; color: var(--pen); }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.fb { margin-top: 8px; border-radius: 10px; padding: 8px 12px; font-size: 15px; display: none; }
+.fb.ok { display: block; background: var(--ok-soft); }
+.fb.no { display: block; background: var(--bad-soft); }
+.fb .sol { font-weight: 700; }
+.story { line-height: 2.1; }
+.story input.gap { width: 9.5em; }
+.bold { font-weight: 700; text-decoration: underline wavy var(--bad); text-underline-offset: 3px; }
+.tag { display: inline-block; font: 700 12px var(--f-body); border-radius: 99px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+.tag.ps { background: var(--ps-soft); } .tag.pp { background: var(--pp-soft); }
+footer { color: var(--muted); font-size: 14px; text-align: center; padding: 20px 16px 40px; }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="eyebrow">Inglés · 4º ESO · Module 2 · Viernes 4 de diciembre</div>
+  <h1>Examen: <span>Inventions</span></h1>
+  <p class="lead">Past Simple y Past Perfect, expresiones de tiempo, verbos irregulares, relative clauses y los verbos de inventos. Todos los ejercicios usan tu vocabulario.</p>
+</header>
+
+<div class="sticky" id="sticky">
+  <div class="wrap">
+    <div class="remind">
+      <div class="rbox ps-b">
+        <span class="t">Past Simple · pasó y terminó</span>
+        <span class="f">➕ verbo<code>-ed</code> / <code>2ª columna</code> — <i>It melted.</i></span>
+        <span class="f extra">➖ <code>didn't + verbo normal</code> — <i>It didn't melt.</i></span>
+        <span class="f extra">❓ <code>Did + sujeto + verbo normal?</code> — <i>Did it melt?</i></span>
+      </div>
+      <div class="rbox pp-b">
+        <span class="t">Past Perfect · lo que pasó ANTES</span>
+        <span class="f">➕ <code>had + 3ª columna</code> — <i>It had melted.</i></span>
+        <span class="f extra">➖ <code>hadn't + 3ª columna</code> — <i>It hadn't melted.</i></span>
+        <span class="f extra">❓ <code>Had + sujeto + 3ª columna?</code> — <i>Had it melted?</i></span>
+      </div>
+    </div>
+    <button class="toggle-remind" id="toggleRemind">▲ Encoger recordatorio</button>
+  </div>
+  <nav aria-label="Secciones">
+    <div class="wrap tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="copiar" aria-selected="true">Para copiar</button>
+      <button class="tab" role="tab" data-tab="vocab" aria-selected="false">Vocabulario</button>
+      <button class="tab" role="tab" data-tab="ejercicios" aria-selected="false">Ejercicios</button>
+      <button class="tab" role="tab" data-tab="relativos" aria-selected="false">Relative clauses</button>
+      <button class="tab" role="tab" data-tab="irreg" aria-selected="false">Irregulares</button>
+    </div>
+  </nav>
+</div>
+
+<main class="wrap">
+
+<!-- ============ 1. PARA COPIAR ============ -->
+<section class="view on" data-view="copiar">
+  <h2>Resumen para pasar a mano</h2>
+  <p class="lead">Numerado como el libro. Los colores te ayudan: <span class="ps">verde = Past Simple</span>, <span class="pp">morado = Past Perfect</span>.</p>
+
+  <div class="card">
+    <h3>1. Past Simple</h3>
+    <ol>
+      <li><span class="n">1.1</span><span class="c">Para qué sirve:</span> acciones que pasaron y terminaron en un momento del pasado. Si cuento varias cosas <b>en el orden en que pasaron</b>, todas van en Past Simple.
+        <span class="ex">Spencer noticed the problem, found out the cause and built a machine.</span></li>
+      <li><span class="n">1.2</span><span class="c">Afirmativa:</span> verbo + <b>-ed</b> (regulares) o la <b>2ª columna</b> (irregulares).
+        <span class="ex">The ice cream melted. The gum stuck to my shoe.</span></li>
+      <li><span class="n">1.3</span><span class="c">Negativa:</span> <b>didn't + verbo normal</b> (el verbo NO lleva -ed).
+        <span class="ex">The glue didn't stick to the paper.</span></li>
+      <li><span class="n">1.4</span><span class="c">Pregunta:</span> <b>Did + sujeto + verbo normal?</b>
+        <span class="ex">Did you check out those websites?</span></li>
+      <li><span class="n">1.5</span><span class="c">Expresiones de tiempo:</span> yesterday, last week, … ago, in 1945, when I was a child, then, later.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>2. Past Perfect</h3>
+    <ol>
+      <li><span class="n">2.1</span><span class="c">Para qué sirve:</span> cuando hay <b>dos acciones en el pasado</b>, la que pasó <b>primero</b> (la más antigua) va en Past Perfect. Es «el pasado del pasado».
+        <span class="ex">When Spencer looked in his pocket, the chocolate had melted.</span>
+        (Primero se derritió → <span class="pp">had melted</span>; después miró → <span class="ps">looked</span>.)</li>
+      <li><span class="n">2.2</span><span class="c">Afirmativa:</span> <b>had + participio</b> (verbo + -ed o la <b>3ª columna</b>). «had» es igual para todas las personas.
+        <span class="ex">Johnson had flown solo to Australia.</span></li>
+      <li><span class="n">2.3</span><span class="c">Negativa:</span> <b>hadn't (had not) + participio.</b>
+        <span class="ex">She hadn't had any radio contact.</span></li>
+      <li><span class="n">2.4</span><span class="c">Pregunta:</span> <b>Had + sujeto + participio?</b>
+        <span class="ex">What had Johnson already done by 1932?</span></li>
+      <li><span class="n">2.5</span><span class="c">Expresiones de tiempo:</span> already (ya), just (acabar de), never (nunca antes), by then (para entonces), by the time (para cuando), before (antes de que), after (después de que), until (hasta que).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>3. Cómo saber cuál uso</h3>
+    <div class="timeline" aria-label="Línea del tiempo: primero had melted, después looked, ahora">
+      <svg viewBox="0 0 600 120" role="img">
+        <line x1="20" y1="60" x2="580" y2="60" stroke="currentColor" stroke-width="2" opacity=".4"/>
+        <polygon points="580,54 592,60 580,66" fill="currentColor" opacity=".4"/>
+        <circle cx="150" cy="60" r="10" fill="var(--pp)"/>
+        <text x="150" y="35" text-anchor="middle" font-size="16" font-weight="700" fill="var(--pp)">1º had melted</text>
+        <text x="150" y="95" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">Past Perfect</text>
+        <circle cx="340" cy="60" r="10" fill="var(--ps)"/>
+        <text x="340" y="35" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ps)">2º looked</text>
+        <text x="340" y="95" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">Past Simple</text>
+        <text x="540" y="35" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">AHORA</text>
+      </svg>
+    </div>
+    <ol>
+      <li><span class="n">3.1</span><span class="c">Truco:</span> pregúntate «¿qué pasó primero?». Esa acción → <span class="pp">had + participio</span>. La otra → <span class="ps">Past Simple</span>.</li>
+      <li><span class="n">3.2</span><span class="c">Con «by + fecha» o «by the time»:</span> casi siempre Past Perfect, porque dices que algo ya había pasado antes de ese momento.
+        <span class="ex">By the time the war ended, millions of people had died.</span></li>
+      <li><span class="n">3.3</span><span class="c">Con una fecha concreta sola</span> (in 1945, yesterday): Past Simple.
+        <span class="ex">Germany surrendered in May 1945.</span></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>4. Relative clauses (defining)</h3>
+    <ol>
+      <li><span class="n">4.1</span><span class="c">who:</span> personas. <span class="ex">Spencer was the man who invented the microwave.</span></li>
+      <li><span class="n">4.2</span><span class="c">which:</span> cosas y animales. <span class="ex">It's a machine which heats food.</span></li>
+      <li><span class="n">4.3</span><span class="c">that:</span> puede sustituir a who y which. <span class="ex">It's a machine that heats food.</span></li>
+      <li><span class="n">4.4</span><span class="c">where:</span> lugares. <span class="ex">Japan is the country where karaoke was invented.</span></li>
+      <li><span class="n">4.5</span><span class="c">when:</span> momentos (año, estación, periodo). <span class="ex">1971 was the year when Inoue invented it.</span></li>
+      <li><span class="n">4.6</span><span class="c">whose:</span> posesión («cuyo»). <span class="ex">He's the boy whose drink turned into ice.</span></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>5. Vocabulary: Inventions (verbs)</h3>
+    <ol id="copyVocab"></ol>
+  </div>
+</section>
+
+<!-- ============ 2. VOCABULARIO ============ -->
+<section class="view" data-view="vocab">
+  <h2>Vocabulario</h2>
+  <p class="lead">Toca una tarjeta para darle la vuelta. Detrás tienes la traducción de tus apuntes, el pasado y una frase de ejemplo.</p>
+  <div class="vtools">
+    <button class="btn ghost" id="shuffleV">🔀 Mezclar</button>
+    <button class="btn ghost" id="flipAll">↻ Girar todas</button>
+    <button class="btn ghost" id="modeEs">Empezar por español</button>
+  </div>
+  <h3>Verbs about inventions</h3>
+  <div class="vgrid" id="vgrid1"></div>
+  <h3 style="margin-top:22px">History (WB p. 10)</h3>
+  <div class="vgrid" id="vgrid2"></div>
+</section>
+
+<!-- ============ 3. EJERCICIOS ============ -->
+<section class="view" data-view="ejercicios">
+  <h2>Ejercicios</h2>
+  <p class="lead">Todos mezclan los dos tiempos con el vocabulario de inventos. Si fallas, te sale la regla para que veas el porqué.</p>
+  <div class="card" style="padding:12px 18px">
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="row" style="justify-content:space-between;margin-top:4px">
+      <span class="score" id="scoreTxt">0 aciertos</span>
+      <button class="btn ghost" id="resetAll" style="font-size:13px;padding:4px 10px">Borrar todo y empezar</button>
+    </div>
+    <div class="jump" id="jump"></div>
+  </div>
+  <div id="sets"></div>
+</section>
+
+<!-- ============ 4. RELATIVOS ============ -->
+<section class="view" data-view="relativos">
+  <h2>Relative clauses</h2>
+  <p class="lead">who (personas) · which (cosas) · that (personas o cosas) · where (lugares) · when (momentos) · whose (de quién).</p>
+  <div id="relSets"></div>
+</section>
+
+<!-- ============ 5. IRREGULARES ============ -->
+<section class="view" data-view="irreg">
+  <h2>Verbos irregulares del tema</h2>
+  <p class="lead">Escribe la <b>2ª columna</b> (Past Simple) y la <b>3ª</b> (participio, para el Past Perfect). Solo los que salen en este tema. La lista completa está en la <a href="https://manuromher21canario-sudo.github.io/ingles-examen-octubre/irregular-verbs.html">web de octubre</a>.</p>
+  <div class="card" id="irrCard"></div>
+</section>
+
+</main>
+<footer>Hecho para repasar el examen de Inglés del Module 2. Las historias de inventos son reales: el microondas (Percy Spencer), el polo de hielo (Frank Epperson), el pósit (Spencer Silver y Arthur Fry) y el karaoke (Daisuke Inoue).</footer>
+
+<script>
+/* ---------- utilidades seguras de almacenamiento ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* ---------- pestañas ---------- */
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.dataset.view === t.dataset.tab));
+  store.set('ing-dic-tab', t.dataset.tab);
+  window.scrollTo({ top: 0 });
+}));
+const lastTab = store.get('ing-dic-tab', null);
+if (lastTab) { const b = document.querySelector(`.tab[data-tab="${lastTab}"]`); if (b) b.click(); }
+
+const sticky = document.getElementById('sticky'), tr = document.getElementById('toggleRemind');
+function setMin(m) { sticky.classList.toggle('min', m); tr.textContent = m ? '▼ Ver recordatorio completo' : '▲ Encoger recordatorio'; store.set('ing-dic-min', m); }
+tr.addEventListener('click', () => setMin(!sticky.classList.contains('min')));
+setMin(store.get('ing-dic-min', window.innerWidth < 600));
+
+/* ---------- vocabulario ---------- */
+const VOCAB = [
+  ['attach', 'pegar(se), adherir(se), unir, adjuntar', 'attached · attached', 'I had attached the photo before I sent the email.'],
+  ['attempt', 'intentar', 'attempted · attempted', 'Silver attempted to make a strong glue.'],
+  ['check (something) out', 'mirar (algo), echar un vistazo (a algo)', 'checked out · checked out', 'Did you check out those websites?'],
+  ['contain', 'contener', 'contained · contained', 'The box contained something dangerous.'],
+  ['end up', 'acabar', 'ended up · ended up', 'His glue ended up on millions of notes.'],
+  ['figure out', 'comprender, entender, encontrar', 'figured out · figured out', 'Nobody had figured out how it worked.'],
+  ['find out', 'descubrir, averiguar', 'found out · found out', 'Spencer found out that microwaves cook food.'],
+  ['melt', 'derretirse', 'melted · melted', 'The chocolate had melted in his pocket.'],
+  ['operate', 'manejar, hacer funcionar', 'operated · operated', 'No one knew how to operate the machine.'],
+  ['remove', 'quitar(se), eliminar', 'removed · removed', 'Someone removed the video from YouTube.'],
+  ['spill', 'derramar(se), verter(se)', 'spilled/spilt · spilled/spilt', "I'd spilled cola all over my dress."],
+  ['stick to', 'pegarse / adherirse a', 'stuck · stuck', 'The chewing gum stuck to my shoe.'],
+  ['turn into', 'convertir(se) en', 'turned into · turned into', 'By morning, the drink had turned into ice.'],
+  ['warn', 'advertir, avisar', 'warned · warned', "His parents had warned him not to go."]
+];
+const HIST = [
+  ['lead to', 'llevar a, provocar', 'led · led', 'The assassination led to World War I.'],
+  ['take place', 'tener lugar, ocurrir', 'took place · taken place', 'The first flight took place in 1903.'],
+  ['last', 'durar', 'lasted · lasted', 'The Hundred Years\' War lasted 116 years.'],
+  ['rule', 'gobernar', 'ruled · ruled', 'Henry VIII ruled England for 38 years.'],
+  ['play a role', 'tener un papel (importante)', 'played a role · played a role', 'Radar played a role in the war.'],
+  ['take control', 'tomar el control', 'took control · taken control', 'The army took control of the city.'],
+  ['development', 'desarrollo', '(nombre)', 'The development of agriculture changed everything.'],
+  ['decline', 'decadencia, declive', '(nombre)', 'The decline of the Roman Empire.'],
+  ['army', 'ejército', '(nombre)', 'The Roman army conquered many countries.'],
+  ['trade', 'comercio', '(nombre)', 'Trade made the city rich.']
+];
+document.getElementById('copyVocab').innerHTML = VOCAB.map((v, i) =>
+  `<li><span class="n">5.${i + 1}</span><span class="c">${v[0]}:</span> ${v[1]}. <span style="color:var(--muted)">(${v[2]})</span></li>`).join('');
+
+let esFirst = false;
+function card(v) {
+  const b = document.createElement('button'); b.className = 'flip'; b.type = 'button';
+  const front = esFirst ? `<span class="es">${v[1]}</span>` : `<span class="w">${v[0]}</span>`;
+  const back = esFirst ? `<span class="w">${v[0]}</span><span class="forms">${v[2]}</span><span class="eg">${v[3]}</span>`
+                       : `<span class="es">${v[1]}</span><span class="forms">${v[2]}</span><span class="eg">${v[3]}</span>`;
+  b.innerHTML = `<div class="in"><div class="face">${front}</div><div class="face back">${back}</div></div>`;
+  b.addEventListener('click', () => b.classList.toggle('on'));
+  return b;
+}
+function drawVocab(list1 = VOCAB, list2 = HIST) {
+  const g1 = document.getElementById('vgrid1'), g2 = document.getElementById('vgrid2');
+  g1.innerHTML = ''; g2.innerHTML = '';
+  list1.forEach(v => g1.appendChild(card(v))); list2.forEach(v => g2.appendChild(card(v)));
+}
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+document.getElementById('shuffleV').onclick = () => drawVocab(shuffle(VOCAB), shuffle(HIST));
+document.getElementById('flipAll').onclick = () => document.querySelectorAll('.flip').forEach(f => f.classList.toggle('on'));
+document.getElementById('modeEs').onclick = e => { esFirst = !esFirst; e.target.textContent = esFirst ? 'Empezar por inglés' : 'Empezar por español'; drawVocab(); };
+drawVocab();
+
+/* ---------- reglas que se muestran al fallar ---------- */
+const R = {
+  ps: '<span class="ps">Past Simple</span>: verbo-ed / 2ª columna. Negativa <b>didn\'t + verbo normal</b>. Pregunta <b>Did + sujeto + verbo normal?</b>',
+  pp: '<span class="pp">Past Perfect</span>: <b>had + 3ª columna</b>. Negativa <b>hadn\'t + 3ª columna</b>. Pregunta <b>Had + sujeto + 3ª columna?</b>',
+};
+
+/* ---------- datos de los ejercicios ----------
+   mc: opciones, a = índice correcto
+   fill: frase con ___ , a = respuestas válidas
+   fix: frase con [palabras mal], a = respuestas válidas
+   tr: transformar frase completa
+   story: texto con {{respuesta|pista}}
+*/
+const SETS = [
+  { id: 'primero', title: '1. ¿Qué pasó primero?', intro: 'Lee la frase y elige la acción que pasó ANTES. Esa es la que va en Past Perfect (had + participio).', type: 'mc', items: [
+    { q: 'When Percy Spencer looked in his pocket, the chocolate bar <b>had melted</b>.', o: ['Spencer looked in his pocket', 'The chocolate melted'], a: 1, why: 'had melted es Past Perfect → pasó primero. Después miró (looked, Past Simple).' },
+    { q: 'By the time the teacher arrived, we <b>had figured out</b> how the machine worked.', o: ['We figured out how it worked', 'The teacher arrived'], a: 0, why: '«By the time» + had figured out: lo entendimos antes de que llegara.' },
+    { q: 'Danny <b>had spilled</b> cola on the keyboard, so the computer stopped working.', o: ['The computer stopped working', 'Danny spilled cola'], a: 1, why: 'Primero derramó la cola (had spilled) y por eso después dejó de funcionar.' },
+    { q: 'The drink <b>turned into</b> ice because Frank <b>had left</b> it outside all night.', o: ['Frank left it outside', 'The drink turned into ice'], a: 0, why: 'had left = lo más antiguo. La consecuencia (turned into) va en Past Simple.' },
+    { q: 'His parents <b>had warned</b> him, but he <b>removed</b> the battery anyway.', o: ['He removed the battery', 'His parents warned him'], a: 1, why: 'Primero le avisaron (had warned), después quitó la batería (removed).' },
+    { q: 'Arthur Fry <b>remembered</b> the glue that his colleague <b>had invented</b> years before.', o: ['Fry remembered the glue', 'His colleague invented the glue'], a: 1, why: 'El pegamento se inventó años antes → had invented.' },
+    { q: 'Before Inoue <b>invented</b> karaoke, singers <b>had needed</b> a real band.', o: ['Singers needed a real band', 'Inoue invented karaoke'], a: 0, why: 'Antes del karaoke necesitaban un grupo → had needed.' },
+    { q: 'When I <b>checked out</b> the website, someone <b>had</b> already <b>removed</b> the video.', o: ['Someone removed the video', 'I checked out the website'], a: 0, why: '«already» + had removed: ya lo habían quitado cuando entré.' }
+  ]},
+  { id: 'elige', title: '2. Elige el tiempo correcto', intro: 'Una acción sola con fecha → Past Simple. La acción más antigua de dos → Past Perfect.', type: 'mc', items: [
+    { q: 'By the time we got to the beach, the ice cream ___.', o: ['melted', 'had melted'], a: 1, rule: 'pp', why: '«By the time» → se derritió antes de llegar.' },
+    { q: 'Yesterday I ___ my coffee all over my new laptop.', o: ['spilled', 'had spilled'], a: 0, rule: 'ps', why: 'Una sola acción con «yesterday» → Past Simple.' },
+    { q: 'In 1971 Daisuke Inoue ___ a machine that played music.', o: ['invented', 'had invented'], a: 0, rule: 'ps', why: 'Fecha concreta (in 1971) y una sola acción → Past Simple.' },
+    { q: 'After the scientists ___ the problem, they built a new prototype.', o: ['had figured out', 'figure out'], a: 0, rule: 'pp', why: 'Primero lo entendieron, después construyeron → had figured out.' },
+    { q: 'I couldn\'t open the photo because my friend ___ it to the email.', o: ['didn\'t attach', 'hadn\'t attached'], a: 1, rule: 'pp', why: 'No lo había adjuntado ANTES de que yo intentara abrirlo.' },
+    { q: 'Sasha ___ the lid and looked inside the box.', o: ['removed', 'had removed'], a: 0, rule: 'ps', why: 'Acciones contadas en orden (quitó y miró) → todas en Past Simple.' },
+    { q: 'When his parents warned him, Danny ___ the battery.', o: ['already removed', 'had already removed'], a: 1, rule: 'pp', why: '«already» + la acción ocurrió antes del aviso → had already removed.' },
+    { q: 'The chewing gum ___ to my shoe while I was walking in the park.', o: ['stuck', 'had stuck'], a: 0, rule: 'ps', why: 'Una acción normal en el pasado → Past Simple (stick → stuck).' },
+    { q: 'Rosalind Franklin ___ a famous photo of DNA before Watson and Crick published their model.', o: ['had taken', 'has taken'], a: 0, rule: 'pp', why: 'Antes de que publicaran → had taken (take – took – taken).' },
+    { q: 'The box ___ something dangerous, so Mum warned us not to open it.', o: ['contained', 'had contain'], a: 0, rule: 'ps', why: '«had contain» está mal: después de had va el participio. Aquí Past Simple: contained.' },
+    { q: 'Spencer Silver ___ to make a very strong glue, but it ended up weak.', o: ['attempted', 'had attempt'], a: 0, rule: 'ps', why: 'Past Simple: attempted. «had attempt» está mal formado (falta -ed).' },
+    { q: 'By 1932 Amy Johnson ___ solo from England to Australia.', o: ['already flew', 'had already flown'], a: 1, rule: 'pp', why: '«By 1932» → had + participio (fly – flew – flown).' }
+  ]},
+  { id: 'historia1', title: '3. Historia: el microondas y el polo de hielo', intro: 'Como el texto «Amazing Pilots» del workbook. Pon el verbo en Past Simple o Past Perfect. Mira el recordatorio de arriba si dudas.', type: 'story',
+    text: `In 1945 an engineer called Percy Spencer was working with radars. One day he put his hand in his pocket and {{found out|find out}} that his chocolate bar {{had melted|melt}}! Nobody {{had attempted|attempt}} to cook food with microwaves before. Spencer {{figured out|figure out}} what was happening and soon he built the first microwave oven. It was huge: it {{contained|contain}} a lot of machinery and only experts could {{operate|operate}} it.<br><br>
+    Another invention happened by accident much earlier. In 1905, an 11-year-old boy called Frank Epperson {{left|leave}} a glass of soda with a stick in it outside on a cold night. The next morning he {{discovered|discover}} that the drink {{had turned into|turn into}} ice, and the stick {{had stuck|stick}} to it. Years later, his frozen drink {{ended up|end up}} as one of the most popular ice lollies in the USA.`,
+    why: R.pp },
+  { id: 'conjuga', title: '4. Escribe el verbo', intro: 'Escribe la forma correcta en Past Simple o Past Perfect. Usa contracciones si quieres (hadn\'t / had not valen las dos).', type: 'fill', items: [
+    { q: 'Spencer Silver ___ (attempt) to invent a super-strong glue in 1968.', a: ['attempted'], rule: 'ps', why: 'Fecha concreta → Past Simple.' },
+    { q: 'But the glue was weak: it ___ (not stick) to paper very well.', a: ['didn\'t stick', 'did not stick'], rule: 'ps', why: 'Negativa Past Simple: didn\'t + verbo normal (stick, sin -ed).' },
+    { q: 'In 1974 Arthur Fry was angry because his bookmarks ___ (fall) out of his song book again.', a: ['had fallen'], rule: 'pp', why: 'Se le cayeron antes de enfadarse → had fallen (fall – fell – fallen).' },
+    { q: 'Then he remembered the weak glue that Silver ___ (make) six years before.', a: ['had made'], rule: 'pp', why: '«six years before» → acción anterior → had made.' },
+    { q: 'He ___ (attach) a bit of glue to his bookmarks and they stayed in place!', a: ['attached'], rule: 'ps', why: 'Acción contada en orden → Past Simple.' },
+    { q: 'Together, they ___ (turn) the weak glue into the Post-it note.', a: ['turned'], rule: 'ps', why: 'Past Simple regular: turn + ed.' },
+    { q: 'Daisuke Inoue never became rich because he ___ (not / patent) his karaoke machine.', a: ['hadn\'t patented', 'had not patented'], rule: 'pp', why: 'No lo había patentado ANTES de que otras empresas lo copiaran → hadn\'t + participio.' },
+    { q: 'By the time other companies copied his idea, Inoue ___ (sell) only a few machines.', a: ['had sold'], rule: 'pp', why: '«By the time» → had + participio (sell – sold – sold).' },
+    { q: 'When the scientist opened the lab, someone ___ (spill) chemicals all over the floor.', a: ['had spilled', 'had spilt'], rule: 'pp', why: 'Lo derramaron antes de que abriera → had spilled / had spilt.' },
+    { q: 'The firefighter ___ (warn) us not to touch the cable.', a: ['warned'], rule: 'ps', why: 'Una sola acción → Past Simple.' },
+    { q: 'I ___ (find out) the answer after I had checked out three websites.', a: ['found out'], rule: 'ps', why: 'La otra acción (had checked out) es la anterior; esta va en Past Simple. find – found – found.' },
+    { q: 'We couldn\'t open the box because nobody ___ (figure out) the code.', a: ['had figured out'], rule: 'pp', why: 'No lo habían averiguado antes de intentar abrirla → had figured out.' }
+  ]},
+  { id: 'corrige', title: '5. Corrige el error', intro: 'Como el ejercicio 4 de la p. 11 del workbook. La parte subrayada está mal: escribe solo la forma correcta.', type: 'fix', items: [
+    { q: 'The ice cream [had melted] in the sun yesterday afternoon.', a: ['melted'], rule: 'ps', why: 'Una sola acción con «yesterday» → Past Simple.' },
+    { q: 'When I arrived, my brother [already spilled] the milk.', a: ['had already spilled', 'had already spilt'], rule: 'pp', why: 'Lo derramó antes de que yo llegara → had already + participio.' },
+    { q: 'By the time the firefighters came, the fire [destroyed] the lab.', a: ['had destroyed'], rule: 'pp', why: '«By the time» → Past Perfect.' },
+    { q: 'Edison [had invented] the light bulb in 1879.', a: ['invented'], rule: 'ps', why: 'Fecha concreta y una sola acción → Past Simple.' },
+    { q: 'She [didn\'t knew] how to operate the new machine.', a: ['didn\'t know', 'did not know'], rule: 'ps', why: 'Después de didn\'t el verbo va en forma normal: know.' },
+    { q: '[Had you attach] the file before you sent the email?', a: ['had you attached'], rule: 'pp', why: 'Had + sujeto + participio: attached.' },
+    { q: 'He warned us because he [had saw] the danger.', a: ['had seen'], rule: 'pp', why: 'Detrás de had va la 3ª columna: see – saw – seen.' },
+    { q: '[Did the box contained] anything dangerous?', a: ['did the box contain'], rule: 'ps', why: 'Did + sujeto + verbo normal (contain, sin -ed).' },
+    { q: 'The engineers [had stucked] the pieces together.', a: ['had stuck'], rule: 'pp', why: 'stick es irregular: stick – stuck – stuck. No lleva -ed.' },
+    { q: 'By the end of 1903 the Wright brothers [had flew] the first plane.', a: ['had flown'], rule: 'pp', why: 'fly – flew – flown. Con had va la 3ª: flown.' }
+  ]},
+  { id: 'transforma', title: '6. Negativas y preguntas', intro: 'Escribe la frase entera en la forma que se pide. Fíjate en qué auxiliar usa cada tiempo: did o had.', type: 'tr', items: [
+    { q: 'Spencer had found out the secret. <b>(❓ pregunta)</b>', a: ['had spencer found out the secret'], rule: 'pp', why: 'Had + sujeto + participio?' },
+    { q: 'The glue stuck to the paper. <b>(➖ negativa)</b>', a: ['the glue didn\'t stick to the paper', 'the glue did not stick to the paper'], rule: 'ps', why: 'didn\'t + verbo normal: stuck → stick.' },
+    { q: 'They attempted to fly across the ocean. <b>(❓ pregunta)</b>', a: ['did they attempt to fly across the ocean'], rule: 'ps', why: 'Did + sujeto + verbo normal: attempted → attempt.' },
+    { q: 'She had warned us about the danger. <b>(➖ negativa)</b>', a: ['she hadn\'t warned us about the danger', 'she had not warned us about the danger'], rule: 'pp', why: 'hadn\'t + participio.' },
+    { q: 'The box contained a robot. <b>(❓ pregunta)</b>', a: ['did the box contain a robot'], rule: 'ps', why: 'Did + sujeto + verbo normal.' },
+    { q: 'He had figured out the problem. <b>(➖ negativa)</b>', a: ['he hadn\'t figured out the problem', 'he had not figured out the problem'], rule: 'pp', why: 'hadn\'t + participio.' },
+    { q: 'The snow melted. <b>(➖ negativa)</b>', a: ['the snow didn\'t melt', 'the snow did not melt'], rule: 'ps', why: 'didn\'t + melt (sin -ed).' },
+    { q: 'The caterpillar had turned into a butterfly. <b>(❓ pregunta)</b>', a: ['had the caterpillar turned into a butterfly'], rule: 'pp', why: 'Had + sujeto + participio?' }
+  ]},
+  { id: 'vocab', title: '7. Vocabulario en contexto', intro: 'Elige el verbo que tiene sentido. Todos los verbos son de tu lista.', type: 'mc', items: [
+    { q: 'Oh no! I ___ my juice all over the keyboard.', o: ['warned', 'spilled', 'melted'], a: 1, why: 'spill = derramar.' },
+    { q: 'The snowman ___ when the sun came out.', o: ['melted', 'removed', 'attached'], a: 0, why: 'melt = derretirse.' },
+    { q: 'I can\'t ___ how this app works. Can you help me?', o: ['stick to', 'figure out', 'contain'], a: 1, why: 'figure out = entender, encontrar la solución.' },
+    { q: 'My mum ___ me not to touch the hot oven.', o: ['operated', 'warned', 'ended up'], a: 1, why: 'warn = advertir, avisar.' },
+    { q: 'This bottle ___ two litres of water.', o: ['contains', 'attempts', 'turns into'], a: 0, why: 'contain = contener.' },
+    { q: 'Don\'t forget to ___ the photos to the email.', o: ['spill', 'attach', 'melt'], a: 1, why: 'attach = adjuntar.' },
+    { q: 'The magician ___ a rabbit ___ a bird!', o: ['turned … into', 'found … out', 'checked … out'], a: 0, why: 'turn into = convertir(se) en.' },
+    { q: 'We wanted to go to the beach, but we ___ staying at home.', o: ['ended up', 'removed', 'attempted'], a: 0, why: 'end up = acabar (haciendo algo).' },
+    { q: '___ this video, it\'s amazing!', o: ['Check out', 'Melt', 'Warn'], a: 0, why: 'check out = echar un vistazo.' },
+    { q: 'He ___ the battery from the phone to fix it.', o: ['removed', 'stuck', 'contained'], a: 0, why: 'remove = quitar.' },
+    { q: 'Only trained workers can ___ this machine.', o: ['spill', 'operate', 'end up'], a: 1, why: 'operate = manejar, hacer funcionar.' },
+    { q: 'The stickers didn\'t ___ the wall, so they fell off.', o: ['find out', 'stick to', 'warn'], a: 1, why: 'stick to = pegarse a.' },
+    { q: 'She ___ to climb the mountain, but it was too hard.', o: ['attempted', 'melted', 'attached'], a: 0, why: 'attempt = intentar.' },
+    { q: 'Yesterday I ___ that my best friend had invented a game.', o: ['found out', 'turned into', 'operated'], a: 0, why: 'find out = descubrir, averiguar.' },
+    { q: 'The first powered flight ___ place in 1903.', o: ['took', 'led', 'ruled'], a: 0, why: 'take place = tener lugar (WB p. 10).' },
+    { q: 'The Hundred Years\' War ___ 116 years.', o: ['took place', 'lasted', 'played a role'], a: 1, why: 'last = durar.' },
+    { q: 'The assassination of Franz Ferdinand ___ to World War I.', o: ['ruled', 'led', 'took control'], a: 1, why: 'lead to (led) = llevar a, provocar.' },
+    { q: 'King Henry VIII ___ England for 38 years.', o: ['ruled', 'played a role', 'lasted'], a: 0, why: 'rule = gobernar.' },
+    { q: 'The ___ of agriculture 12,000 years ago changed the way people lived.', o: ['decline', 'development', 'army'], a: 1, why: 'development = desarrollo.' },
+    { q: 'The Roman ___ conquered many countries.', o: ['trade', 'army', 'decline'], a: 1, why: 'army = ejército.' }
+  ]},
+  { id: 'mix', title: '8. Vocabulario + tiempo (difícil)', intro: 'Aquí tienes que elegir el verbo de tu lista Y ponerlo en el tiempo correcto. Pista: el verbo base va entre paréntesis.', type: 'fill', items: [
+    { q: 'When I came back, the snowman ___ (melt). There was only water.', a: ['had melted'], rule: 'pp', why: 'Se derritió antes de que volviera → had melted.' },
+    { q: 'Last week my little brother ___ (spill) paint on the sofa.', a: ['spilled', 'spilt'], rule: 'ps', why: '«Last week» → Past Simple.' },
+    { q: 'The video disappeared because someone ___ (remove) it from YouTube.', a: ['had removed'], rule: 'pp', why: 'Primero lo quitaron, después desapareció de mi pantalla → had removed.' },
+    { q: 'The guide ___ (warn) us about the bears before we entered the forest.', a: ['had warned', 'warned'], rule: 'pp', why: 'Con «before» las dos valen: warned o had warned (before ya deja claro el orden).' },
+    { q: 'Nobody ___ (figure out) how to operate the machine, so we read the instructions.', a: ['had figured out'], rule: 'pp', why: 'No lo habían entendido antes de leer → had figured out.' },
+    { q: 'At first it was a small project, but it ___ (end up) as a famous invention.', a: ['ended up'], rule: 'ps', why: 'Past Simple: end up → ended up.' },
+    { q: '___ you ___ (check out) the museum website before you went?', a: ['did|check out', 'had|checked out'], two: true, rule: 'ps', why: 'Did + sujeto + check out (como en el WB) o Had + sujeto + checked out.' },
+    { q: 'When they opened the box, they ___ (find out) what it ___ (contain).', a: ['found out|contained'], two: true, rule: 'ps', why: 'Dos acciones que van juntas en el tiempo → Past Simple las dos.' }
+  ]}
+];
+
+const REL = [
+  { id: 'rel1', title: 'Elige el relative pronoun', intro: 'Como WB p. 20 ex. 1, pero con inventos del tema.', type: 'mc', items: [
+    { q: 'Percy Spencer was the engineer ___ invented the microwave oven.', o: ['which', 'who', 'where'], a: 1, why: 'Persona → who (o that).' },
+    { q: 'A microwave is a machine ___ heats food very fast.', o: ['which', 'who', 'whose'], a: 0, why: 'Cosa → which (o that).' },
+    { q: 'The lab ___ Spencer worked was full of radars.', o: ['when', 'which', 'where'], a: 2, why: 'Lugar → where.' },
+    { q: '1945 was the year ___ the chocolate melted in his pocket.', o: ['when', 'where', 'who'], a: 0, why: 'Momento (año) → when.' },
+    { q: 'Arthur Fry was the man ___ bookmarks kept falling out of his book.', o: ['who', 'whose', 'which'], a: 1, why: 'Posesión (sus marcapáginas) → whose.' },
+    { q: 'Glue is something ___ sticks to paper.', o: ['which', 'where', 'whose'], a: 0, why: 'Cosa → which.' },
+    { q: 'Japan is the country ___ karaoke was invented.', o: ['when', 'where', 'who'], a: 1, why: 'Lugar → where.' },
+    { q: 'Frank Epperson was the boy ___ drink turned into ice.', o: ['whose', 'who', 'that'], a: 0, why: 'La bebida DEL chico → whose.' },
+    { q: 'Winter is the season ___ water turns into ice outside.', o: ['where', 'which', 'when'], a: 2, why: 'Estación del año → when.' },
+    { q: 'Rosalind Franklin was the woman ___ discovered the shape of DNA.', o: ['that', 'when', 'which'], a: 0, why: 'Persona → that (o who). which es solo para cosas.' }
+  ]},
+  { id: 'rel2', title: 'Escribe el relative pronoun', intro: 'Escribe tú la palabra. Si valen dos (who/that o which/that), cualquiera de las dos cuenta.', type: 'fill', items: [
+    { q: 'It\'s a machine ___ turns water into ice.', a: ['which', 'that'], why: 'Cosa → which / that.' },
+    { q: 'He\'s the scientist ___ found out how to cook with microwaves.', a: ['who', 'that'], why: 'Persona → who / that.' },
+    { q: 'That\'s the shop ___ I spilled my coffee.', a: ['where'], why: 'Lugar → where.' },
+    { q: 'She\'s the inventor ___ machine can operate without electricity.', a: ['whose'], why: 'Posesión → whose.' },
+    { q: '1903 was the year ___ the first plane flew.', a: ['when'], why: 'Año → when.' },
+    { q: 'The box ___ contained the robot was very heavy.', a: ['which', 'that'], why: 'Cosa → which / that.' }
+  ]}
+];
+
+const IRR = [
+  ['begin', 'began', 'begun'], ['break', 'broke', 'broken'], ['fly', 'flew', 'flown'], ['find', 'found', 'found'],
+  ['stick', 'stuck', 'stuck'], ['spill', 'spilled/spilt', 'spilled/spilt'], ['take', 'took', 'taken'], ['lead', 'led', 'led'],
+  ['make', 'made', 'made'], ['have', 'had', 'had'], ['become', 'became', 'become'], ['know', 'knew', 'known'],
+  ['see', 'saw', 'seen'], ['leave', 'left', 'left'], ['sell', 'sold', 'sold'], ['fall', 'fell', 'fallen'],
+  ['think', 'thought', 'thought'], ['write', 'wrote', 'written'], ['come', 'came', 'come'], ['go', 'went', 'gone'],
+  ['give', 'gave', 'given'], ['build', 'built', 'built']
+];
+
+/* ---------- motor de ejercicios ---------- */
+const norm = s => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/[.?!,]/g, ' ')
+  .replace(/\bhadn't\b/g, 'had not').replace(/\bdidn't\b/g, 'did not').replace(/\bi'd\b/g, 'i had')
+  .replace(/…/g, '').replace(/\s+/g, ' ').trim();
+const matches = (val, answers) => answers.some(a => norm(a) === norm(val));
+
+let state = store.get('ing-dic-state', {});
+const save = () => store.set('ing-dic-state', state);
+let total = 0;
+
+function ruleHtml(it) { return it.rule ? `<div style="margin-top:4px">${R[it.rule]}</div>` : ''; }
+function mark(key, ok) { state[key] = ok ? 1 : 0; save(); updateScore(); }
+
+function renderSet(set, host) {
+  const card = document.createElement('div'); card.className = 'card'; card.id = 'set-' + set.id;
+  card.innerHTML = `<h3>${set.title}</h3><p class="lead">${set.intro}</p>`;
+  host.appendChild(card);
+
+  if (set.type === 'story') {
+    total += (set.text.match(/{{/g) || []).length;
+    let i = 0;
+    const html = set.text.replace(/{{(.+?)\|(.+?)}}/g, (_, ans, hint) => {
+      const k = `${set.id}-${i++}`;
+      return `<input class="gap" data-k="${k}" data-a="${ans}" aria-label="${hint}" autocomplete="off" autocapitalize="off" spellcheck="false"> <i>(${hint})</i>`;
+    });
+    const div = document.createElement('div'); div.className = 'story'; div.innerHTML = html; card.appendChild(div);
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = `<button class="btn">Comprobar texto</button><button class="btn ghost">Ver soluciones</button>`;
+    const fb = document.createElement('div'); fb.className = 'fb';
+    card.append(row, fb);
+    const ins = div.querySelectorAll('input');
+    const check = () => {
+      let good = 0;
+      ins.forEach(inp => {
+        const ok = matches(inp.value, [inp.dataset.a]);
+        inp.classList.toggle('ok', ok); inp.classList.toggle('no', !ok && inp.value.trim() !== '');
+        if (inp.value.trim()) mark(inp.dataset.k, ok); if (ok) good++;
+      });
+      fb.className = 'fb ' + (good === ins.length ? 'ok' : 'no');
+      fb.innerHTML = good === ins.length ? '¡Perfecto! Todo bien.' : `${good} de ${ins.length} bien. Recuerda:<br>${R.ps}<br>${R.pp}`;
+    };
+    row.children[0].onclick = check;
+    row.children[1].onclick = () => { ins.forEach(inp => { inp.value = inp.dataset.a; inp.classList.add('ok'); inp.classList.remove('no'); }); fb.className = 'fb ok'; fb.innerHTML = 'Soluciones puestas. Fíjate en cuáles llevan <b>had</b>: son las acciones que pasaron antes.'; };
+    ins.forEach(inp => { const v = state[inp.dataset.k]; if (v === 1) { inp.value = inp.dataset.a; inp.classList.add('ok'); } });
+    return;
+  }
+
+  set.items.forEach((it, n) => {
+    total++;
+    const key = `${set.id}-${n}`;
+    const el = document.createElement('div'); el.className = 'item';
+    const fb = document.createElement('div'); fb.className = 'fb';
+    const showFb = (ok, sol) => {
+      fb.className = 'fb ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = ok ? `✔ Bien. ${it.why || ''}` : `✘ Solución: <span class="sol">${sol}</span><br>${it.why || ''}${ruleHtml(it)}`;
+    };
+
+    if (set.type === 'mc') {
+      el.innerHTML = `<div class="q"><span class="qn">${n + 1}.</span>${it.q}</div><div class="opts"></div>`;
+      const box = el.querySelector('.opts');
+      it.o.forEach((o, j) => {
+        const b = document.createElement('button'); b.className = 'opt'; b.type = 'button'; b.textContent = o;
+        b.onclick = () => {
+          box.querySelectorAll('.opt').forEach((x, k) => { x.disabled = true; if (k === it.a) x.classList.add('right'); });
+          if (j !== it.a) b.classList.add('wrong');
+          const ok = j === it.a; mark(key, ok); showFb(ok, it.o[it.a]);
+          if (!ok) addRetry();
+        };
+        box.appendChild(b);
+      });
+      const addRetry = () => {
+        const r = document.createElement('button'); r.className = 'btn ghost'; r.textContent = 'Otra vez'; r.style.marginTop = '8px';
+        r.onclick = () => { box.querySelectorAll('.opt').forEach(x => { x.disabled = false; x.classList.remove('right', 'wrong'); }); fb.className = 'fb'; r.remove(); };
+        fb.after(r);
+      };
+      if (state[key] === 1) box.querySelectorAll('.opt').forEach((x, k) => { x.disabled = true; if (k === it.a) x.classList.add('right'); });
+    } else {
+      let qHtml;
+      const inp = '<input class="gap" autocomplete="off" autocapitalize="off" spellcheck="false">';
+      if (set.type === 'fill') qHtml = it.q.replace(/___/g, inp);
+      else if (set.type === 'fix') qHtml = it.q.replace(/\[(.+?)\]/, '<span class="bold">$1</span>') + `<div style="margin-top:6px">→ ${inp}</div>`;
+      else qHtml = it.q + `<div style="margin-top:6px">${inp.replace('gap', 'gap long')}</div>`;
+      el.innerHTML = `<div class="q"><span class="qn">${n + 1}.</span>${qHtml}</div><div class="row"><button class="btn">Comprobar</button><button class="btn ghost">Solución</button></div>`;
+      const ins = el.querySelectorAll('input');
+      const vals = () => [...ins].map(i => i.value).join('|');
+      const sol = it.two ? it.a[0].split('|').join(' … ') : it.a[0];
+      const check = () => {
+        if (!vals().replace(/\|/g, '').trim()) return;
+        let ok;
+        if (it.two) ok = it.a.some(a => a.split('|').every((p, i) => ins[i] && norm(ins[i].value) === norm(p)));
+        else ok = matches(ins[0].value, it.a);
+        ins.forEach(i => { i.classList.toggle('ok', ok); i.classList.toggle('no', !ok); });
+        mark(key, ok); showFb(ok, sol);
+      };
+      el.querySelector('.btn').onclick = check;
+      el.querySelector('.btn.ghost').onclick = () => {
+        const parts = it.two ? it.a[0].split('|') : [it.a[0]];
+        ins.forEach((i, k) => { i.value = parts[k] || ''; i.classList.remove('ok', 'no'); });
+        fb.className = 'fb no'; fb.innerHTML = `Solución: <span class="sol">${sol}</span><br>${it.why || ''}${ruleHtml(it)}`;
+      };
+      ins.forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') check(); }));
+      if (state[key] === 1) { const parts = it.two ? it.a[0].split('|') : [it.a[0]]; ins.forEach((i, k) => { i.value = parts[k] || ''; i.classList.add('ok'); }); }
+    }
+    el.appendChild(fb);
+    card.appendChild(el);
+  });
+}
+
+const setsHost = document.getElementById('sets');
+SETS.forEach(s => renderSet(s, setsHost));
+const relHost = document.getElementById('relSets');
+REL.forEach(s => renderSet(s, relHost));
+document.getElementById('jump').innerHTML = SETS.map(s => `<a href="#set-${s.id}">${s.title}</a>`).join('');
+
+/* irregulares */
+(function () {
+  const card = document.getElementById('irrCard');
+  const t = document.createElement('div'); t.className = 'scroll';
+  t.innerHTML = `<table><thead><tr><th>Verbo</th><th>2ª · Past Simple</th><th>3ª · Participio</th><th></th></tr></thead><tbody></tbody></table>
+  <div class="row"><button class="btn" id="irrCheck">Comprobar todo</button><button class="btn ghost" id="irrSol">Ver soluciones</button><button class="btn ghost" id="irrMix">🔀 Mezclar</button></div>
+  <div class="fb" id="irrFb"></div>`;
+  card.appendChild(t);
+  const tb = t.querySelector('tbody');
+  const draw = list => {
+    tb.innerHTML = list.map(v => `<tr data-v="${v[0]}"><td><b>${v[0]}</b></td>
+      <td><input class="gap" style="width:8em" data-a="${v[1]}" autocomplete="off" autocapitalize="off" spellcheck="false"></td>
+      <td><input class="gap" style="width:8em" data-a="${v[2]}" autocomplete="off" autocapitalize="off" spellcheck="false"></td><td class="m"></td></tr>`).join('');
+  };
+  draw(IRR);
+  const ok = inp => matches(inp.value, inp.dataset.a.split('/'));
+  document.getElementById('irrCheck').onclick = () => {
+    let good = 0, n = 0;
+    tb.querySelectorAll('input').forEach(i => { n++; const g = ok(i); if (g) good++; i.classList.toggle('ok', g); i.classList.toggle('no', !g && i.value.trim() !== ''); });
+    const fb = document.getElementById('irrFb'); fb.className = 'fb ' + (good === n ? 'ok' : 'no');
+    fb.innerHTML = `${good} de ${n} bien. La <b>2ª columna</b> va en Past Simple (<i>it stuck</i>) y la <b>3ª</b> va detrás de <b>had</b> (<i>it had stuck</i>).`;
+  };
+  document.getElementById('irrSol').onclick = () => tb.querySelectorAll('input').forEach(i => { i.value = i.dataset.a; i.classList.add('ok'); i.classList.remove('no'); });
+  document.getElementById('irrMix').onclick = () => draw(shuffle(IRR));
+})();
+
+/* marcador */
+function updateScore() {
+  const good = Object.values(state).filter(v => v === 1).length;
+  document.getElementById('scoreTxt').textContent = `${good} aciertos de ${total} huecos y preguntas`;
+  document.getElementById('barFill').style.width = Math.min(100, good / total * 100) + '%';
+}
+updateScore();
+document.getElementById('resetAll').onclick = () => { if (confirm('¿Borrar todas tus respuestas?')) { state = {}; save(); location.reload(); } };
+</script>
+</body>
+</html>
